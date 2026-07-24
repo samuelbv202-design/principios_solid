@@ -10,8 +10,25 @@ package com.poo.practica_o;
  */
 public abstract class CuentaBancaria {
     protected double saldo;
-    public CuentaBancaria(double saldo) { this.saldo = saldo; }
-    
+
+    public CuentaBancaria(double saldo) {
+        if (saldo < 0) {
+            throw new IllegalArgumentException("El saldo inicial no puede ser negativo: " + saldo);
+        }
+        this.saldo = saldo;
+    }
+
     public abstract void retirar(double monto);
+
+    /**
+     * Valida que el monto a retirar sea positivo. Lanza una excepcion en lugar
+     * de aceptar valores invalidos silenciosamente.
+     */
+    protected void validarMonto(double monto) {
+        if (monto <= 0) {
+            throw new IllegalArgumentException("El monto a retirar debe ser positivo: " + monto);
+        }
+    }
+
     public double getSaldo() { return saldo; }
 }

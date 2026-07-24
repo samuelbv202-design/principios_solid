@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package practica_s;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 /**
  *
@@ -23,20 +24,29 @@ public class PRACTICA_S {
             System.out.println("3. Mostrar total calculado");
             System.out.println("4. Salir");
             System.out.print("Seleccione una opcion: ");
-            opcion = sc.nextInt();
+            opcion = leerEntero(sc);
 
             switch (opcion) {
                 case 1: 
                     System.out.print("Ingrese monto: ");
-                    double monto = sc.nextDouble();
+                    double monto = leerDecimal(sc);
                     System.out.print("Ingrese impuesto (ej. 0.12): ");
-                    double impuesto = sc.nextDouble();
-                    factura = new Factura(monto, impuesto);
-                    System.out.println("Factura creada.");break;
+                    double impuesto = leerDecimal(sc);
+                    try {
+                        factura = new Factura(monto, impuesto);
+                        System.out.println("Factura creada.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Datos invalidos: " + e.getMessage());
+                    }
+                    break;
                 
                 case 2:
                     if (factura != null) {
-                        repositorio.guardarEnBaseDeDatos(factura);
+                        try {
+                            repositorio.guardarEnBaseDeDatos(factura);
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("No se pudo guardar la factura: " + e.getMessage());
+                        }
                     } else {
                         System.out.println("Primero debe ingresar los datos (Opcion 1).");
                     }break;
@@ -51,5 +61,27 @@ public class PRACTICA_S {
         } while (opcion != 4);
         
         sc.close();
+    }
+
+    private static int leerEntero(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.print("Entrada invalida. Ingrese un numero entero: ");
+                sc.next();
+            }
+        }
+    }
+
+    private static double leerDecimal(Scanner sc) {
+        while (true) {
+            try {
+                return sc.nextDouble();
+            } catch (InputMismatchException e) {
+                System.out.print("Entrada invalida. Ingrese un numero: ");
+                sc.next();
+            }
+        }
     }
 }

@@ -12,7 +12,8 @@ public class CuentaCorriente extends CuentaBancaria {
     public CuentaCorriente(double saldo) { super(saldo); }
     @Override
     public void retirar(double monto) {
-        // La corriente permite sobregiro, por ejemplo
-        saldo -= monto; 
+        // La corriente permite sobregiro, pero el monto debe ser valido
+        validarMonto(monto);
+        saldo -= monto;
     }
 }

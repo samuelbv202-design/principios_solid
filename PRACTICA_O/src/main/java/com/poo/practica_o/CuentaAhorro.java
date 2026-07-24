@@ -12,6 +12,11 @@ public class CuentaAhorro extends CuentaBancaria {
     public CuentaAhorro(double saldo) { super(saldo); }
     @Override
     public void retirar(double monto) {
-        if (monto <= saldo) saldo -= monto;
+        validarMonto(monto);
+        if (monto > saldo) {
+            throw new SaldoInsuficienteException(
+                "Saldo insuficiente. Disponible: " + saldo + ", solicitado: " + monto);
+        }
+        saldo -= monto;
     }
 }
