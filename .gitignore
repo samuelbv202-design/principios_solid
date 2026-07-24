@@ -1,0 +1,9 @@
+# Maven build output
+target/
+
+# NetBeans / Ant build output
+build/
+dist/
+
+# Test/coverage artifacts
+*.exec
