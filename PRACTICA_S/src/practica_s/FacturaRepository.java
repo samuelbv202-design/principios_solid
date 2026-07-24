@@ -10,6 +10,9 @@ package practica_s;
  */
 public class FacturaRepository {
     public void guardarEnBaseDeDatos(Factura factura) {
+        if (factura == null) {
+            throw new IllegalArgumentException("No se puede guardar una factura nula.");
+        }
         // Simulación de conexión a MongoDB o SQL
         System.out.println("Guardando factura con total: " + factura.calcularTotal());
     }
